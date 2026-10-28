@@ -1,0 +1,62 @@
+[project]
+name = "solaris"
+version = "0.1.0"
+description = "Solar flare nowcasting and forecasting from Aditya-L1 SoLEXS and HEL1OS"
+authors = [{ name = "kevin", email = "kevineatsapple@gmail.com" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy (>=2.1,<2.5)",
+    "scipy (>=1.14,<2)",
+    "pandas (>=2.2,<3)",
+    "pyarrow (>=17)",
+    "astropy (>=6.1,<8)",
+    "pyyaml (>=6.0)",
+    "requests (>=2.32)",
+    "matplotlib (>=3.9)",
+    "tqdm (>=4.66)",
+    "xarray (>=2024.9)",
+    "h5netcdf (>=1.4)",
+    "h5py (>=3.11)",
+]
+
+[project.optional-dependencies]
+model = ["scikit-learn (>=1.5)", "lightgbm (>=4.5)"]
+app = ["streamlit (>=1.38)", "plotly (>=5.24)", "fpdf2 (>=2.8)"]  # fpdf2: the day report PDF, pure Python
+
+[tool.poetry]
+packages = [
+    { include = "alerts", from = "src" },
+    { include = "clean", from = "src" },
+    { include = "data_io", from = "src" },
+    { include = "detect", from = "src" },
+    { include = "evaluate", from = "src" },
+    { include = "features", from = "src" },
+    { include = "models", from = "src" },
+    { include = "viz", from = "src" },
+    { include = "config.py", from = "src" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3"
+ruff = ">=0.6"
+ipykernel = ">=6.29"
+nbclient = "^0.11.0"
+nbformat = "^5.11.1"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "scripts", "tests"]
+extend-exclude = ["*.md", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
