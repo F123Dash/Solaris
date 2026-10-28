@@ -1,0 +1,16 @@
+solexs:
+  detector: SDD2
+  glitch_max_cps: 60000
+  compressed_from_cps: 14000
+  pi_bands_keV:
+    soft: [2.8, 5.0]
+    hard: [5.0, 12.0]
+hel1os:
+  bin_s: 10
+  area_cm2: {cdte: 0.25, czt: 16.0}
+  bands:
+    L: [[cdte, 5, 20]]
+    M: [[czt, 20, 40]]
+    H: [[czt, 40, 60], [czt, 60, 80]]
+    P: [[czt, 80, 150]]
+  cdte_threshold_lowered: "2025-09-17"
