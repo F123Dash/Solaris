@@ -1,0 +1,10 @@
+raw_solexs: data/raw_solexs
+raw_hel1os: data/raw_hel1os/level1
+raw_hel1os_cal: data/raw_hel1os/cal
+raw_goes: data/raw_goes
+reference: data/reference
+manifest: data/manifest
+interim: data/interim
+processed: data/processed
+catalogue: data/catalogue
+figures: reports/figures
