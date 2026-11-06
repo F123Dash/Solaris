@@ -1,0 +1,13 @@
+sxr:
+  min_valid_s: 30
+  smooth_span_min: 2
+  n_rise: 3
+  rise_ratio: 1.2
+  end_fraction: 0.5
+  background_window_min: 120
+  background_quantile: 0.2
+  max_decay_min: 60
+  # log10 GOES flux = polyval(coefficients, log10 peak c/s); normal fit from scripts/validate_sxr.py on train events
+  class_map:
+    normal: {coefficients: [0.0754, 0.366, -6.5399], scatter_dex: 0.038}
+    compressed: {coefficients: [2.252, -13.003], scatter_dex: 0.068}
