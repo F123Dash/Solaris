@@ -1,0 +1,19 @@
+# HEL1OS hard X-ray detector (compensated-pulse engine) and SXR+HXR merge settings.
+implementation: detect.hxr_compensated_pulse.HxrCompensatedPulseDetector
+runner: scripts/detect_hxr.py
+pair_policy: LM_or_MH
+hxr:
+  window: 30min
+  min_samples: 120
+  trigger_sigma: 6
+  end_sigma: 2
+  persistence_bins: 3
+  merge_gap: 60s
+merge:
+  pre_start: 5min
+  min_coverage: 0.9
+  neupert_min_corr: 0.5
+  neupert_lag_s: 10
+  trailing_smooth_s: 30
+  minimum_common_pairs: 30
+  minimum_common_fraction: 0.8
