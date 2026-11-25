@@ -1,0 +1,9 @@
+splits:
+  train: {start: "2024-07-01", end: "2025-09-01"}
+  val: {start: "2025-09-01", end: "2026-03-01"}
+  test: {start: "2026-03-01", end: "2026-10-12"}
+split_gap_h: 48
+labels:
+  source: goes18_flsum
+  horizons_min: [10, 30, 60]
+  target_classes: [C, M]
