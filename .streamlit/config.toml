@@ -1,0 +1,13 @@
+# Dashboard theme: an unlit screen lit by one sodium hue (see src/viz/app.py).
+[theme]
+base = "dark"
+backgroundColor = "#0b0805"
+secondaryBackgroundColor = "#1d140b"
+textColor = "#f4e9d8"
+primaryColor = "#ffc76e"
+font = "'DejaVu Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif"
+baseFontSize = 13
+baseRadius = "none"
+
+[client]
+toolbarMode = "minimal"
