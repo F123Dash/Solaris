@@ -129,7 +129,7 @@ def plot_efficiency(curve: pd.DataFrame, out) -> None:
 
 def main() -> None:
     cfg = load("detector")["sxr"]
-    reports, figures = path("figures").parent / "sxr_validation", path("figures") / "sxr_validation"
+    reports, figures = path("reports") / "sxr", path("reports") / "sxr/figures"
     reports.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
 

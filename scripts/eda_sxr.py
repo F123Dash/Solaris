@@ -122,7 +122,7 @@ def plot_daily_background(rate: pd.Series, goes: pd.Series, out) -> None:
     twin = ax.twinx()
     twin.semilogy(goes.resample("1D").quantile(0.1), color="C3", lw=0.8)
     twin.axhline(1e-6, color="C3", ls="--", lw=0.6)
-    twin.set_ylabel("GOES 1–8 Å daily 10th pct (W/m², C1 dashed)", color="C3")
+    twin.set_ylabel("GOES 1-8 Å daily 10th pct (W/m², C1 dashed)", color="C3")
     ax.legend(loc="upper left")
     fig.tight_layout()
     fig.savefig(out / "daily_background.png", dpi=110)
@@ -145,7 +145,7 @@ def plot_hardness(epochs: dict, offsets: np.ndarray, out) -> None:
 def main() -> None:
     cfg = load("detector")["sxr"]
     start, end = (t.tz_localize(None) for t in split_window("train"))
-    out = path("figures") / "sxr_eda"
+    out = path("reports") / "sxr/figures"
     out.mkdir(parents=True, exist_ok=True)
 
     joint_all = pd.read_parquet(path("processed") / "joint_1min.parquet")
@@ -173,7 +173,7 @@ def main() -> None:
             for r in RULE_GRID["ratio"]
         ]
     )
-    grid.to_csv(out / "start_rule_grid.csv", index=False)
+    grid.to_csv(out.parent / "start_rule_grid.csv", index=False)
     print(grid.round(2).to_string(index=False))
 
     offsets = np.arange(-60, 11)

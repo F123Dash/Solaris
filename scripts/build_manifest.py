@@ -26,7 +26,7 @@ def plot_daily(cov: pd.DataFrame, path) -> None:
 
 
 def main() -> None:
-    out, figs = config.path("manifest"), config.path("figures")
+    out, figs = config.path("manifest"), config.path("reports") / "data/figures"
     out.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)
 

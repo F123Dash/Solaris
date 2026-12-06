@@ -1,6 +1,6 @@
 """HEL1OS exploratory analysis on the train split: empirical noise model, Neupert lag, band ratios.
 
-Writes reports/hxr_eda/{noise_by_epoch,neupert,band_ratios}.csv and summary.json.
+Writes reports/hxr/eda/{noise_by_epoch,neupert,band_ratios}.csv and summary.json.
 Reads only processed data and the 120-flare HEL1OS catalogue; nothing from val or test.
 """
 
@@ -108,7 +108,7 @@ def band_ratios(hel: pd.DataFrame, flares: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    out = config.path("figures").parent / "hxr_eda"
+    out = config.path("reports") / "hxr/eda"
     out.mkdir(parents=True, exist_ok=True)
     hel = pd.read_parquet(config.path("processed") / "hel1os_10s.parquet")
     lo, hi = (t.tz_localize(None) for t in config.split_window("train"))

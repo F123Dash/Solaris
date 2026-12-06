@@ -41,7 +41,7 @@ def main(days: list[str]) -> None:
         f"logF = {intercept:.3f} + {slope:.3f} logR, scatter {scatter:.3f} dex"
     )
 
-    figures = config.path("figures") / "qc"
+    figures = config.path("reports") / "data/figures/qc"
     figures.mkdir(parents=True, exist_ok=True)
     for day in days:
         day_plot(joint, day, figures / f"{day}.png")

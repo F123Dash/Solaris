@@ -214,7 +214,7 @@ def main() -> None:
         predictions = predictions[covered & (split != "")]
         predictions.to_parquet(config.path("processed") / f"predictions_{horizon}min.parquet")
         print(f"horizon {horizon} min done", flush=True)
-    figures = config.path("figures") / "forecast"
+    figures = config.path("reports") / "forecast/figures"
     figures.mkdir(parents=True, exist_ok=True)
     diagnostics_plot(curves, figures / "val_reliability_tss.png")
     table = pd.DataFrame(metrics)
