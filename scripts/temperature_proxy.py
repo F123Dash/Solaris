@@ -1,11 +1,15 @@
 """S6 cheaper alternative: calibrate the SoLEXS hard/soft band ratio against the GOES XRS ratio (a temperature proxy).
 
 No isothermal fit is made (that needs the SoLEXS CALDB response and Sherpa, see plan S6/S8). Fits on train SXR events
-only, at the SoLEXS peak minute, then reports the same fit on val. Writes reports/temperature_proxy/summary.json.
+only, at the SoLEXS peak minute, then reports the same fit on val. Writes reports/temperature/summary.json and figures/.
 """
 
 import json
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -53,16 +57,28 @@ def main() -> None:
         columns=["solexs_soft", "solexs_hard", "goes_xrsa", "goes_xrsb"],
     )
     events = pd.read_parquet(config.path("catalogue") / "sxr_events.parquet")
-    table, summary = peak_table(events, joint), {}
+    table, summary, parts = peak_table(events, joint), {}, {}
     for name in ("train", "val"):
         lo, hi = (t.tz_localize(None) for t in config.split_window(name))
-        part = table[(table.peak >= lo) & (table.peak < hi)]
+        part = parts[name] = table[(table.peak >= lo) & (table.peak < hi)]
         if name == "train":
             slope, intercept = fit(part)
             summary["fit"] = {"goes_ratio = slope * solexs_ratio + intercept": [slope, intercept]}
         summary[name] = score(part, slope, intercept)
-    out = config.ROOT / "reports/temperature_proxy"
-    out.mkdir(parents=True, exist_ok=True)
+    out = config.path("reports") / "temperature"
+    (out / "figures").mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), sharex=True, sharey=True)
+    for ax, (name, part) in zip(axes, parts.items(), strict=True):
+        ax.scatter(part.solexs_ratio, part.goes_ratio, s=4, alpha=0.3)
+        x = np.linspace(part.solexs_ratio.min(), part.solexs_ratio.max(), 2)
+        ax.plot(x, slope * x + intercept, color="C3", label="fit on train")
+        ax.set(title=f"{name}: r = {summary[name]['pearson_r']:.2f}, rms = {summary[name]['rms_dex']:.2f} dex",
+               xlabel="log10 SoLEXS hard/soft")
+    axes[0].set_ylabel("log10 GOES short/long")
+    axes[0].legend()
+    fig.tight_layout()
+    fig.savefig(out / "figures/proxy_fit.png", dpi=110)
+    plt.close(fig)
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), len(events), "events in catalogue")
 
