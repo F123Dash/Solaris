@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,7 @@ def validate_run(*, run, data, out, split):
         run / "usable_intervals.parquet",
         Path(__file__),
     ]
-    source_hashes = {str(p): sha256(p) for p in evidence_paths}
+    source_hashes = {os.path.relpath(Path(p).resolve(), config.ROOT): sha256(p) for p in evidence_paths}
     out.mkdir(parents=True, exist_ok=False)
     events = pd.read_parquet(run / "hxr_events.parquet")
     coverage = pd.read_parquet(run / "usable_intervals.parquet")

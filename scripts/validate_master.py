@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -100,7 +101,7 @@ def run(*, data, integration, out):
             integration / split / "context/master_catalogue_PROVISIONAL.parquet",
         ]
     paths.append(data / "processed/hel1os_10s.parquet")
-    before = {str(p.resolve()): sha256(p) for p in dict.fromkeys(paths)}
+    before = {os.path.relpath(Path(p).resolve(), config.ROOT): sha256(p) for p in dict.fromkeys(paths)}
     for split in ("train", "val"):
         lo, hi = config.split_window(split)
         grid = pd.date_range(lo, hi, freq="10s", inclusive="left")
@@ -176,7 +177,7 @@ def run(*, data, integration, out):
             )
         print(f"{split}: actual SXR and all-master GOES tables saved", flush=True)
     # Hash stable source files and include their size without exposing any credentials.
-    hashes = {str(p.resolve()): sha256(p) for p in dict.fromkeys(paths)}
+    hashes = {os.path.relpath(Path(p).resolve(), config.ROOT): sha256(p) for p in dict.fromkeys(paths)}
     if hashes != before:
         raise RuntimeError("an input changed during assessment; results must not be promoted")
     pd.DataFrame(all_rows).to_csv(out / "comparison.csv", index=False)
