@@ -1,0 +1,21 @@
+{
+  "native_bins": 1317014,
+  "completed_hxr_candidates": 217,
+  "reference_flares": 21,
+  "covered_czt_references": 21,
+  "associated_czt_references": 20,
+  "czt_onsets_within_20s": 8,
+  "fluence_eligible_references": 21,
+  "czt_fluence_within_10pct": 19,
+  "median_czt_fluence_ratio": 1.0031538009643555,
+  "provisional_master_flares": 1594,
+  "master_detected_by": {
+    "sxr": 1382,
+    "both": 189,
+    "hxr": 23
+  },
+  "all_hxr_links_preserved": true,
+  "all_scientific_acceptance_targets_met": false,
+  "test_data_scored": false,
+  "production_settings_fitted": false
+}

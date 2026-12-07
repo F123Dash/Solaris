@@ -1,0 +1,8 @@
+class_letter,references,eligible,excluded,recovered,recall
+A,0,0,0,0,
+B,0,0,0,0,
+C,2,2,0,2,1.0
+M,11,11,0,11,1.0
+X,8,8,0,7,0.875
+unknown,0,0,0,0,
+M+,19,19,0,18,0.9473684210526315

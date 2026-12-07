@@ -1,0 +1,16 @@
+{
+  "source_hashes": {
+    "data/processed/hel1os_10s.parquet": "6eb1f229c0271b5ac8726af1c85f724c49fd6cd0cdd1acc4728bdbec28dfab50",
+    "data/reference/hel1os_hxr_flares.csv": "80ed4025fb52cfad1d2e043e045a9f57d32f6db881302b91c861ef97e652376d",
+    "data/interim/goes_flares.parquet": "2288522135178bf9f99bd69f710fdd5a5ef32b2cd09f9f5ff7d40adba63c5411",
+    "data/catalogue/splits_2026-12-07/train/detector/hxr_events.parquet": "fbbaf1462b46cfc810304703865adbf5be6a4edbea1ae3bc838037d940536609",
+    "data/catalogue/splits_2026-12-07/train/detector/usable_intervals.parquet": "69cf15bb55397109c45ee75c3d85cbf69a2ca33e46f6eda32587153cd4d37f24",
+    "scripts/validate_hxr.py": "7ed30e6018c4b4c457610c73dac256c140edcac9484ca194dea965deb98fe6dd"
+  },
+  "split": "train",
+  "source_sha256": "6eb1f229c0271b5ac8726af1c85f724c49fd6cd0cdd1acc4728bdbec28dfab50",
+  "detector_run": "data/catalogue/splits_2026-12-07/train/detector",
+  "source_data_root": "data",
+  "final_test_scored": false,
+  "distinction": "Reference-interval fluence is not detector-boundary fluence"
+}
