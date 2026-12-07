@@ -1,0 +1,16 @@
+{
+  "train_reference_flares": 79,
+  "czt_dispersion_median": 5.12890644,
+  "cdte_dispersion_median": 2.19810276,
+  "neupert_flares": 66,
+  "neupert_lag_s": [
+    -10.0,
+    10.0,
+    30.0
+  ],
+  "neupert_corr_median": 0.8657043460021765,
+  "ratio_shift_dex_median": {
+    "log_L_over_M": 1.6155256032943726,
+    "log_M_over_H": 0.07907497882843018
+  }
+}
