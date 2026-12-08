@@ -1,0 +1,13 @@
+{
+  "scope": "train and already-inspected validation only; no detector replay or fitting",
+  "primary": "Actual SXR SXR component with complete ten-second SoLEXS coverage; class/recall criterion belongs to joint A+B",
+  "secondary": "All master rows: own-instrument whole-envelope coverage must equal one; references use union of full SoLEXS or HEL1OS bins",
+  "matching": "one-to-one maximum cardinality then minimum absolute peak offset; fixed 3min inclusive tolerance",
+  "reference_coverage": "whole-event coverage equals one; retain all excluded references in audit",
+  "detection_coverage": "primary full SXR event; secondary full measured source envelope; both requires intersection",
+  "classes": "SXR estimates copied; no HXR-only class inferred; unknown class excluded from accuracy denominator",
+  "trigger": "actual SXR trigger for primary; minimum known source trigger from master for secondary",
+  "unmatched": "unmatched detections are not established false alarms",
+  "validation_previously_inspected": true,
+  "final_test_scored": false
+}
