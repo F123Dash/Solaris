@@ -1,0 +1,20 @@
+{
+  "fit": {
+    "goes_ratio = slope * solexs_ratio + intercept": [
+      1.0577211898912333,
+      -0.06258202458663223
+    ]
+  },
+  "train": {
+    "events": 7283,
+    "pearson_r": 0.8223106021733229,
+    "rms_dex": 0.15666762903497583,
+    "goes_ratio_std_dex": 0.27533861906580426
+  },
+  "val": {
+    "events": 2580,
+    "pearson_r": 0.7302884736301979,
+    "rms_dex": 0.19403940736079234,
+    "goes_ratio_std_dex": 0.2760912697938323
+  }
+}
