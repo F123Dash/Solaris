@@ -217,7 +217,7 @@ def live_figure(flux: pd.Series):
     _bands(fig, shapes, notes, values, {k: np.log10(v) for k, v in CLASS_SCALE.items()}, -8.6, top,
            "%{x|%H:%M} · %{customdata:.2e} W/m²<extra></extra>", (ticks, [f"1e{k}" for k in ticks]))  # fmt: skip
     fig.update_layout(shapes=shapes, annotations=notes)
-    fig.update_yaxes(title_text="GOES 0.1–0.8 nm, W/m²")
+    fig.update_yaxes(title_text="GOES 0.1-0.8 nm, W/m²")
     return _screen_style(fig, 460).update_xaxes(tickformat="%d %b %H:%M")
 
 
@@ -331,7 +331,7 @@ def forecast_panels(probs, goes, day) -> dict[str, Figure]:
 
 def detail_panels(solexs, hel1os) -> dict[str, Figure]:
     a, b = solexs.index.min(), solexs.index.max()
-    span = f"{a:%Y-%m-%d %H:%M:%S}–{b:%H:%M:%S} UTC"
+    span = f"{a:%Y-%m-%d %H:%M:%S}-{b:%H:%M:%S} UTC"
     mean = solexs.counts.resample("10s").mean()
     fig, ax = _paper(f"SoLEXS at full resolution, {span}", "Counts s⁻¹", log=True, xfmt="%H:%M:%S")
     ax.plot(solexs.index, solexs.counts, color=LIGHT, linewidth=0.6, label="1 s")
@@ -347,7 +347,7 @@ def detail_panels(solexs, hel1os) -> dict[str, Figure]:
 def live_panels(flux: pd.Series) -> dict[str, Figure]:
     title = f"GOES X-ray flux (NOAA SWPC real time), to {flux.index[-1]:%Y-%m-%d %H:%M} UTC"
     fig, ax = _paper(title, "Flux (W m⁻²)", log=True, xfmt="%d %b %H:%M")
-    ax.plot(flux.index, flux, color=BLUE, linewidth=1.2, label="GOES 0.1–0.8 nm")
+    ax.plot(flux.index, flux, color=BLUE, linewidth=1.2, label="GOES 0.1-0.8 nm")
     _levels(ax, CLASS_SCALE, "class boundary")
     return {"goes_live": _legend(fig, ax)}
 
@@ -387,10 +387,10 @@ COLUMNS = {
     "goes_class": "Official GOES class of the flare (letter = decade of peak flux, number = multiplier).",
     "goes_start": "Flare start on the GOES-18 list (UTC).",
     "goes_peak": "Time of the GOES peak flux (UTC).",
-    "nowcast_trigger": "The minute Solaris declared this flare from SoLEXS; – means no trigger matched it.",
+    "nowcast_trigger": "The minute Solaris declared this flare from SoLEXS; - means no trigger matched it.",
     "nowcast_lag_min": "Nowcast trigger minus GOES start, minutes. Positive: Solaris flagged it after the GOES start.",
     "alert_lead_min": "GOES peak minus the first minute the M+ 30 min alert was on (looking from 30 min before the "
-    "start), minutes. Larger is earlier warning; – means the alert was not on.",
+    "start), minutes. Larger is earlier warning; - means the alert was not on.",
     "trigger_time": "When the detector declared the event, using only data up to that moment (UTC).",
     "start": "Start of the rise, found looking back from the trigger (UTC).",
     "peak": "Time of the highest count rate in the event (UTC).",
@@ -401,19 +401,19 @@ COLUMNS = {
     "background. Higher means a clearer burst.",
 }
 SPLIT_MEANING = {
-    "train": "Training period (Jul 2024 – Aug 2025). The probabilities are out-of-fold: each block of days was "
+    "train": "Training period (Jul 2024 - Aug 2025). The probabilities are out-of-fold: each block of days was "
     "predicted by a model trained without it.",
-    "val": "Validation period (Sep 2025 – Feb 2026). It chose the model and the alert thresholds; the model never "
+    "val": "Validation period (Sep 2025 - Feb 2026). It chose the model and the alert thresholds; the model never "
     "trained on it.",
-    "test": "Test period (Mar – Oct 2026). Nothing was tuned on it; it was scored once.",
+    "test": "Test period (Mar - Oct 2026). Nothing was tuned on it; it was scored once.",
 }
 
 
 def _cells(frame: pd.DataFrame) -> list[list[str]]:
-    """Table cells as text: times of day (the date is in the title), one decimal, – for missing."""
+    """Table cells as text: times of day (the date is in the title), one decimal, - for missing."""
     times = frame.select_dtypes("datetime").columns
     frame = frame.assign(**{c: frame[c].dt.strftime("%H:%M:%S") for c in times})
-    return [["–" if pd.isna(v) else f"{v:.1f}" if isinstance(v, float) else str(v) for v in row]
+    return [["-" if pd.isna(v) else f"{v:.1f}" if isinstance(v, float) else str(v) for v in row]
             for row in frame.itertuples(index=False)]  # fmt: skip
 
 
@@ -452,7 +452,7 @@ def report_content(data, probs, day, events, states, hxr, master) -> dict:
          f"{(letters == 'X').sum()} X" + (f", {(~letters.isin(['C', 'M', 'X'])).sum()} A/B)" if
          (~letters.isin(["C", "M", "X"])).any() else ")"), "Flares on NOAA's GOES-18 list that started this day, "
          "the reference Solaris is scored against. The class letter is the decade of "
-         "peak 0.1–0.8 nm X-ray flux at Earth: C from 10⁻⁶, M from 10⁻⁵, X from 10⁻⁴ W/m²."),
+         "peak 0.1-0.8 nm X-ray flux at Earth: C from 10⁻⁶, M from 10⁻⁵, X from 10⁻⁴ W/m²."),
         ("Largest GOES flare", largest, "Its peak flux is the number times the letter's decade: X8.8 means "
          "8.8 × 10⁻⁴ W/m², 88 times an M1.0."),
         ("Nowcast triggers", f"{len(events)}", "Times the Solaris detector declared a flare from SoLEXS alone, "
@@ -462,20 +462,20 @@ def report_content(data, probs, day, events, states, hxr, master) -> dict:
          "estimate reads low."),
         ("GOES flares matched", f"{matched.sum()} of {len(gday)}", "GOES flares that a nowcast event overlapped: "
          "the trigger came after the GOES start and the event began before the GOES end (+10 min)."),
-        ("Median nowcast lag", f"{leads.nowcast_lag_min[matched].median():.0f} min" if matched.any() else "–",
+        ("Median nowcast lag", f"{leads.nowcast_lag_min[matched].median():.0f} min" if matched.any() else "-",
          "Nowcast trigger minus GOES start, for matched flares. GOES sets its start after the fact, so a real-time "
          "detector is expected to trail it by a few minutes."),
         ("M- and X-class flares caught", f"{caught.sum()} of {big.sum()}", "Flares of class M or above for which "
          "the M+ 30 min forecast alert was on at some minute between 30 min before the GOES start and the peak."),
-        ("Median alert lead", f"{leads.lead_min[big & leads.caught].median():.0f} min" if caught.any() else "–",
+        ("Median alert lead", f"{leads.lead_min[big & leads.caught].median():.0f} min" if caught.any() else "-",
          "GOES peak minus the first alert-on minute, for the caught flares: how much warning the alert gave."),
         ("Alert on", f"{alert_share:.0%} of the day", f"The alert switches on when P(M+ in 30 min) reaches {on:g} "
          f"and off when it falls below {off:g}. "
          + ("On a day this active it stays on most of the time, so a catch here says less than on a quiet day."
             if alert_share > 0.5 else "The less of the day it is on, the more a catch means.")),
-        ("HEL1OS triggers", f"{len(hx)}", "Hard X-ray bursts (about 10–150 keV) found in HEL1OS: counts above the "
+        ("HEL1OS triggers", f"{len(hx)}", "Hard X-ray bursts (about 10-150 keV) found in HEL1OS: counts above the "
          "running background by a set number of robust standard deviations in coincident energy bands. The soft "
-         "X-ray peak follows a median 4.1 min later (1.2–12.3 min for 80 % of matched flares)."),
+         "X-ray peak follows a median 4.1 min later (1.2-12.3 min for 80 % of matched flares)."),
         ("SEP hours", f"{states.sep.sum() / 60:.1f} h", "Hours inside a solar energetic particle event. Protons "
          "hitting the detectors raise the background, so readings then deserve less trust."),
         ("Forecast period", split.iloc[0] if len(split) else "none", SPLIT_MEANING[split.iloc[0]] if len(split) else
@@ -499,7 +499,7 @@ def report_content(data, probs, day, events, states, hxr, master) -> dict:
     return {"day": day, "facts": facts, "figures": figures, "tables": tables}
 
 
-INTRO = ("Aditya-L1 SoLEXS (soft X-rays, about 2–22 keV) and HEL1OS (hard X-rays, about 10–150 keV), archived Level-1 "
+INTRO = ("Aditya-L1 SoLEXS (soft X-rays, about 2-22 keV) and HEL1OS (hard X-rays, about 10-150 keV), archived Level-1 "
          "data replayed minute by minute through the causal detector, so every value is what could have been known "
          "at the time. Reference: the GOES-18 flare list. All times UTC.")  # fmt: skip
 FONTS = Path(matplotlib.get_data_path(), "fonts/ttf")  # DejaVu ships with matplotlib and covers ⁻⁴, ±, ×, ₁₀

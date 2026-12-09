@@ -1,6 +1,6 @@
 Solaris follows two X-ray instruments on India's Aditya-L1 spacecraft, which sits at the L1 point about
-1.5 million km sunward of Earth. SoLEXS counts soft X-rays (about 2–22 keV). HEL1OS counts hard X-rays
-(about 10–150 keV). The app replays their archived Level-1 data one minute at a time, so each view shows only
+1.5 million km sunward of Earth. SoLEXS counts soft X-rays (about 2-22 keV). HEL1OS counts hard X-rays
+(about 10-150 keV). The app replays their archived Level-1 data one minute at a time, so each view shows only
 what the pipeline could have known at that minute. Two questions run side by side: is a flare under way now
 (the nowcast), and will one start in the next 10, 30 or 60 minutes (the forecast)? GOES-18, NOAA's X-ray
 monitor in geostationary orbit, is the reference both are scored against.
@@ -16,12 +16,12 @@ particle event.
 
 | Term | Meaning |
 |---|---|
-| GOES class | Peak flux of 0.1–0.8 nm X-rays at Earth. A starts at 10⁻⁸ W/m², then B, C, M and X, each ten times the last. The number multiplies: M2.5 is 2.5 × 10⁻⁵ W/m². |
+| GOES class | Peak flux of 0.1-0.8 nm X-rays at Earth. A starts at 10⁻⁸ W/m², then B, C, M and X, each ten times the last. The number multiplies: M2.5 is 2.5 × 10⁻⁵ W/m². |
 | c/s | SoLEXS counts per second. |
 | HEL1OS L, M, H | HEL1OS counts in its low, middle and high energy bands, per minute (per 10 s in the detail view). |
 | Hardness | log₁₀ of hard over soft counts. It climbs as flare plasma heats and usually peaks before the soft X-ray flux does. |
 | Nowcast trigger | The minute the detector declares a flare from SoLEXS alone. Lag is trigger minus GOES start. |
-| HXR trigger | A burst in HEL1OS. Hard X-rays come from the impulsive phase, so the soft X-ray peak usually follows: by a median 4.1 min, and 1.2–12.3 min for the middle 80 % of the flares we matched. The status bar counts this down. |
+| HXR trigger | A burst in HEL1OS. Hard X-rays come from the impulsive phase, so the soft X-ray peak usually follows: by a median 4.1 min, and 1.2-12.3 min for the middle 80 % of the flares we matched. The status bar counts this down. |
 | Compressed | Above 14,000 c/s SoLEXS undercounts. Those rates are read with a separate class map and a wider error bar. |
 | SEP | Solar energetic particle event. Protons hit the detectors and raise the background, so readings in these hours deserve less trust. |
 | P(C+ in 30 min) | Probability that a GOES flare of class C or above starts in the next 30 minutes. The probabilities are calibrated: of all minutes showing 0.20, about one in five was followed by such a flare. |
@@ -32,5 +32,5 @@ particle event.
 | Persistence | A forecast that says "yes" if a flare of the class started in the last horizon-length of time. |
 | TSS | True skill statistic: hit rate minus false-alarm rate. 0 means no skill, 1 means perfect. |
 | BSS | Brier skill score: how much the probabilities beat climatology. 0 means no better, 1 means perfect. |
-| Train, validation, test | Jul 2024 – Aug 2025 fits the models; Sep 2025 – Feb 2026 picks among them; Mar – Oct 2026 is scored once at the end. |
+| Train, validation, test | Jul 2024 - Aug 2025 fits the models; Sep 2025 - Feb 2026 picks among them; Mar - Oct 2026 is scored once at the end. |
 | Master catalogue | One row per flare, joining SoLEXS (sxr) and HEL1OS (hxr) detections; detected_by says which saw it. |
