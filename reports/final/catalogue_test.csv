@@ -1,0 +1,2 @@
+split,goes_flares_covered,recall_B,recall_C,recall_M,recall_X,recall_Mplus,letter_agreement,letter_agreement_Mplus,start_offset_median_min,peak_offset_median_min,latency_median_min,latency_median_Mplus_min,unmatched_events_per_day,letter_agreement_B,letter_agreement_C,letter_agreement_M,letter_agreement_X
+test,1500,0.8953168044077136,0.9555774925962488,0.9830508474576272,1.0,0.9838709677419355,0.9265017667844523,0.9426229508196722,1.0,0.0,4.0,4.0,22.819336805079054,0.7323076923076923,0.9896694214876033,0.9482758620689655,0.8333333333333334
