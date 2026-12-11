@@ -96,7 +96,7 @@ def lamp(upto, level, text, hxr):
         trigger, window = count
         due = (window[1] - upto) / pd.Timedelta("1min")
         text += (f" · HXR trigger {trigger:%H:%M:%S}: SXR peak {'in about ' + f'{due:.0f} min' if due > 0 else 'due'}"
-                 f" ({window[0]:%H:%M}–{window[2]:%H:%M}, 10–90 %)")  # fmt: skip
+                 f" ({window[0]:%H:%M}-{window[2]:%H:%M}, 10-90 %)")  # fmt: skip
     p = forecasts().reindex([upto]).iloc[0]
     odds = " · ".join(f"{h} min C+ {p[f'p_C_{h}']:.2f} M+ {p[f'p_M_{h}']:.2f}" for h in HORIZONS)
     st.markdown(
@@ -144,7 +144,7 @@ def day_page(day, mode, speed, states, events):
         a, b = sorted(pd.Timestamp(x) for x in boxes[0]["x"])
         a, b = max(a, day), min(b, upto + pd.Timedelta("1min"), a + DETAIL_MAX)  # never past the replay clock
         solexs, hel1os = fine_data(a, b)
-        st.caption(f"{a:%H:%M:%S}–{b:%H:%M:%S} UTC at full resolution. The pale line is every 1 s reading; "
+        st.caption(f"{a:%H:%M:%S}-{b:%H:%M:%S} UTC at full resolution. The pale line is every 1 s reading; "
                    "the bold line is its 10 s mean. Nothing here is interpolated.")  # fmt: skip
         if len(solexs):
             chart(fg.detail_figure(solexs, hel1os), f"solaris_detail_{a:%Y%m%d_%H%M%S}",
@@ -169,11 +169,11 @@ def day_page(day, mode, speed, states, events):
 
 
 SPLIT_NOTE = {
-    "train": "This day is in the training period (Jul 2024 – Aug 2025). The curves are out-of-fold: each block of "
+    "train": "This day is in the training period (Jul 2024 - Aug 2025). The curves are out-of-fold: each block of "
     "days was predicted by a model trained without it, but its calibration still saw these days.",
-    "val": "This day is in the validation period (Sep 2025 – Feb 2026), which picked the model and the alert "
+    "val": "This day is in the validation period (Sep 2025 - Feb 2026), which picked the model and the alert "
     "thresholds. The model never trained on it.",
-    "test": "This day is in the test period (Mar – Oct 2026). Nothing was tuned on it; the scores below come from "
+    "test": "This day is in the test period (Mar - Oct 2026). Nothing was tuned on it; the scores below come from "
     "this period.",
 }
 
@@ -224,7 +224,7 @@ def live_page():
             st.warning(f"Could not reach NOAA SWPC ({type(err).__name__}). The rest of the app works offline.")
             return
         if flux.empty:
-            st.warning("NOAA SWPC answered, but with no 0.1–0.8 nm readings.")
+            st.warning("NOAA SWPC answered, but with no 0.1-0.8 nm readings.")
             return
         now, cls = flux.index[-1], flux_to_class(flux.iloc[-1])
         bg, ink = fg.RUNGS[cls[0]], "#120b04" if cls[0] in "MX" else fg.INK
@@ -254,7 +254,12 @@ def report_button(slot, day):
 
 
 def main():
-    st.set_page_config(page_title="Solaris", layout="wide", initial_sidebar_state="collapsed")
+    st.set_page_config(
+        page_title="Solaris",
+        page_icon=str(config.ROOT / "assets/logo.png"),
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
     st.caption("SOLARIS · Aditya-L1 SoLEXS + HEL1OS · flare nowcast and forecast, replayed from archived Level-1 "
                "data. New here? Open Terms.")  # fmt: skip
     days = inputs()[0].index.normalize().unique()
