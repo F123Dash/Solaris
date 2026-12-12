@@ -1,7 +1,8 @@
 """Optional TCN forecast on the last 63 minutes of features; same labels, splits and metrics as forecast.py.
 
-Needs PyTorch, which is not in pyproject.toml:
-    .venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu"""
+Needs PyTorch, an optional extra (CPU-only wheels):
+    poetry install --extras "model app tcn"
+"""
 
 import argparse
 
