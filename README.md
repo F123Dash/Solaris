@@ -173,6 +173,18 @@ These scripts take every input and output path as a flag, so each run is explici
 | `archive_catalogue.py` | Assembles the whole-archive master catalogue |
 | `validate_master.py` | Scores the master catalogue against GOES (train and val) |
 
+The dashboard needs the whole-archive HXR events. After the main steps above, build them and copy the two tables into `data/catalogue/`:
+
+```bash
+poetry run python scripts/archive_hxr.py --input data/processed/hel1os_10s.parquet --policy config/hxr.yaml \
+  --bands config/bands.yaml --sep data/interim/sep_detected.parquet --out data/catalogue/archive/detector
+poetry run python scripts/archive_catalogue.py --sxr data/catalogue/sxr_events.parquet \
+  --archive data/catalogue/archive/detector --data data --out data/catalogue/archive/catalogue --policy config/hxr.yaml
+cp data/catalogue/archive/catalogue/{hxr_events,master_catalogue}.parquet data/catalogue/
+```
+
+Together they took about 21 minutes on the full archive. Both scripts refuse to write into an existing folder, so remove `data/catalogue/archive/` before a second run.
+
 Settings live in `config/hxr.yaml`. Write `validate_hxr.py` and `validate_master.py` output to a new folder under `data/archive/`, then copy only the summary files into `reports/`.
 
 ### Optional: the TCN forecast
@@ -232,7 +244,7 @@ A blue haze marks solar energetic particle (SEP) intervals, and data gaps and th
 | Live GOES | NOAA SWPC's real-time X-ray flux; Aditya-L1 itself has no live feed |
 | Terms | An overview and a glossary of every term on screen |
 
-**Download PNGs** saves each chart as a white, print-ready figure, and **Day report** downloads the day as a PDF with its figures, event tables and glossary. Like the pipeline, the dashboard needs the processed data.
+**Download PNGs** saves each chart as a white, print-ready figure, and **Day report** downloads the day as a PDF with its figures, event tables and glossary. The dashboard needs the processed data, including the [HXR archive step](#hxr-detector-and-master-catalogue). Without it, the app says which files are missing.
 
 ## Project layout
 
@@ -281,4 +293,4 @@ Aditya-L1 SoLEXS and HEL1OS data and the HEL1OS Level-2 catalogues come from ISR
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) covers the code. It does not cover the mission data or catalogue values, including `data/reference/` and the values shown in `reports/`: those belong to ISRO and NOAA, under their own terms.
