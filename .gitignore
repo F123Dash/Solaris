@@ -1,0 +1,29 @@
+# Data: rebuilt from raw by the pipeline. Only the small reference catalogues are tracked,
+# because their source PDFs are not ours to redistribute.
+data/*
+!data/reference/
+*.part
+
+# PRADAN download scripts and pages embed live session cookies
+*.sh
+payload.xhtml
+
+# PDFs (third-party manuals and catalogues, and our generated day reports)
+*.pdf
+!reports/final/*.pdf
+
+# Local tools: the graphify index and editor settings
+graphify-out/
+.vscode/
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
