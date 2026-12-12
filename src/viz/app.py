@@ -4,6 +4,7 @@ Views: Replay and Archive of one day, Forecast, Live GOES and Terms. Figures and
 `figures.py`; data loading and the causal replay in `replay.py`. This file only lays out the page.
 """
 
+import os
 from datetime import time, timedelta
 from pathlib import Path
 
@@ -36,6 +37,16 @@ PANEL_NAMES = {
     "detail_solexs": "SoLEXS 1 s", "detail_hel1os": "HEL1OS 10 s", "forecast_C": "P(C+)", "forecast_M": "P(M+)",
     "goes_live": "GOES live",
 }  # fmt: skip
+
+
+def data_files() -> list[Path]:
+    """What the replay, archive and forecast views read; the master catalogue is optional."""
+    processed = ["joint_1min", *(f"predictions_{h}min" for h in HORIZONS)]
+    return [
+        *(config.path("processed") / f"{name}.parquet" for name in processed),
+        config.path("interim") / "goes_flares.parquet",
+        config.path("catalogue") / "hxr_events.parquet",
+    ]
 
 
 @st.cache_data(show_spinner="Loading data")
@@ -262,7 +273,6 @@ def main():
     )
     st.caption("SOLARIS · Aditya-L1 SoLEXS + HEL1OS · flare nowcast and forecast, replayed from archived Level-1 "
                "data. New here? Open Terms.")  # fmt: skip
-    days = inputs()[0].index.normalize().unique()
     st.session_state.setdefault("playing", False)
     st.session_state.setdefault("pos", time(12, 0))
     c = st.columns([2, 4, 3, 1, 1.2], vertical_alignment="bottom")
@@ -274,6 +284,15 @@ def main():
     if mode == "Live GOES":
         live_page()
         return
+    missing = [p for p in data_files() if not p.exists()]
+    if missing:
+        st.info(
+            "Build the data first: this view reads files the pipeline has not written yet. Follow Get the data and "
+            "Run the pipeline in README.md, including its HXR step. The Terms and Live GOES views still work.\n\n"
+            + "\n".join(f"- `{os.path.relpath(p, config.ROOT)}`" for p in missing)
+        )
+        return
+    days = inputs()[0].index.normalize().unique()
     day = pd.Timestamp(c[0].date_input("Day", value=pd.Timestamp("2024-10-03"), min_value=days.min(),
                                        max_value=days.max()))  # fmt: skip
     report_button(c[4], day)
